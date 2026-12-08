@@ -98,3 +98,19 @@ if __name__ == "__main__":
 
 
 # https://codeforces.com/group/DNruwPkRNA/contest/739812/problem/H
+#
+# use two pointer techinque
+#
+# Move both pointers one node at a time.
+#   - When p1 reaches the end of list A (NULL), redirect it to headB.
+#   - When p2 reaches the end of list B (NULL), redirect it to headA.
+#   - Continue until p1 == p2.
+# At that point:
+#   - If they meet at a node, that's the intersection.
+#   - If they both become NULL, there is no intersection.
+
+# # TIME COMPLEXITY
+# O(N + M)
+#
+# SAPCE COMPLEXITY
+# O(1)
