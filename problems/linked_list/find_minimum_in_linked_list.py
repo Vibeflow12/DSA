@@ -30,7 +30,7 @@ class LinkedList:
 def findMin(head):
     # Your code here
     if head is None:
-        return head
+        return -1
 
     min_val = head.val
     temp = head.next
