@@ -1,7 +1,5 @@
 import sys
 
-from problems.linked_list.Delete_the_Middle_Node_of_a_Linked_List import head
-
 
 class Node:
     def __init__(self, v):
@@ -43,7 +41,7 @@ class LinkedList:
 class MyLinkedList:
     def __init__(self, head):
         # Your code here
-        self.head = None
+        self.head = head
 
     def get(self, index):
         # Your code here
@@ -95,15 +93,71 @@ class MyLinkedList:
 
     def addAtIndex(self, index, val):
         # Your code here
-        pass
+
+        if index < 0:
+            index = 0
+
+        temp = self.head
+        length = 0
+
+        while temp != None:
+            length += 1
+            temp = temp.next
+
+        if index > length:
+            return
+
+        if index == 0:
+            self.addAtHead(val)
+            return
+
+        if index == length:
+            self.addAtTail(val)
+            return
+
+        new_node = Node(val)
+
+        temp = self.head
+
+        for i in range(0, index - 1):
+            temp = temp.next
+
+        new_node.next = temp.next
+        temp.next = new_node
 
     def deleteAtIndex(self, index):
         # Your code here
-        pass
+        #
+        if index < 0:
+            return
+
+        if self.head == None:
+            return
+
+        if index == 0:
+            self.head = self.head.next
+            return
+
+        temp = self.head
+        length = 0
+
+        while temp != None:
+            length += 1
+            temp = temp.next
+
+        if index >= length:
+            return
+
+        temp = self.head
+
+        for i in range(0, index - 1):
+            temp = temp.next
+
+        temp.next = temp.next.next
 
     def getHead(self):
         # Your code here
-        return None
+        return self.head
 
 
 def main():
@@ -148,3 +202,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# https://codeforces.com/group/DNruwPkRNA/contest/739812/problem/K
+#
+# TIME COMPLEXITY
+#
+# __init__              O(1)
+# get(idx)              O(N)
+# addAtHead(val)        O(1)
+# addAtTail(val)        O(N)
+# addAtIndex(idx,val)   O(N)
+# deleteAtIndex(idx)    O(N)
+# getHead()             O(1)
+#
+# OVER ALL - O(N)
+#
+# SPCAE COMPLEXITY
+#
+# O(1)
