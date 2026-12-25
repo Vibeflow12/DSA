@@ -32,21 +32,20 @@ def buildTree(nodes):
 
     return root
 
+    # ================= IMPLEMENT FUNCTION =================
+    def preorderTraversal(root):
+        # write your code here
+        result = []
 
-# ================= IMPLEMENT FUNCTION =================
-def preorderTraversal(root):
-    # write your code here
-    result = []
+        def recur(node):
+            if node == None:
+                return []
+            result.append(node.val)
+            recur(node.left)
+            recur(node.right)
 
-    def recur(node):
-        if node == None:
-            return []
-        result.append(node.val)
-        recur(node.left)
-        recur(node.right)
-
-    recur(root)
-    return result
+        recur(root)
+        return result
 
 
 # ====================================================
